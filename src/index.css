@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   COSMIC ORCHID — Official Design System (Tailwind CSS v4)
+   ========================================================================== */
+
+@theme {
+  /* Core Palette */
+  --color-cosmic-black: #100D18;
+  --color-deep-plum: #151020;
+  --color-royal-purple: #2B1748;
+  --color-cosmic-orchid: #9B5DE5;
+  --color-soft-lavender: #C8A2FF;
+  --color-nebula-pink: #F15BB5;
+  --color-champagne-gold: #FFD6A5;
+
+  /* Typography Colors */
+  --color-text-primary: #F8F4FC;
+  --color-text-secondary: #C8BDD6;
+
+  /* Font Families */
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-heading: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Elevation & Soft Glows */
+  --shadow-glow-orchid: 0 0 28px -6px rgb(155 93 229 / 0.55), 0 0 64px -16px rgb(155 93 229 / 0.28);
+  --shadow-glow-pink: 0 0 28px -6px rgb(241 91 181 / 0.5), 0 0 64px -16px rgb(241 91 181 / 0.24);
+  --shadow-glow-gold: 0 0 24px -6px rgb(255 214 165 / 0.42);
+  --shadow-glass: 0 12px 40px rgb(10 6 18 / 0.55), inset 0 1px 0 rgb(248 244 252 / 0.08);
+  --shadow-ambient: 0 0 40px -10px rgb(155 93 229 / 0.38), 0 0 70px -18px rgb(241 91 181 / 0.25);
+
+  /* Background Gradients */
+  --background-image-cosmic-surface: linear-gradient(160deg, #100D18 0%, #151020 48%, #2B1748 100%);
+  --background-image-orchid-pink: linear-gradient(135deg, #C8A2FF 0%, #9B5DE5 45%, #F15BB5 100%);
+  --background-image-gold-sheen: linear-gradient(135deg, #F8F4FC 0%, #FFD6A5 55%, #F15BB5 100%);
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Core Cosmic Orchid Color Tokens */
+  --cosmic-black: #100D18;
+  --deep-plum: #151020;
+  --royal-purple: #2B1748;
+  --cosmic-orchid: #9B5DE5;
+  --soft-lavender: #C8A2FF;
+  --nebula-pink: #F15BB5;
+  --champagne-gold: #FFD6A5;
+
+  /* Text Tokens */
+  --text-primary: #F8F4FC;
+  --text-secondary: #C8BDD6;
+
+  /* Semantic Aliases */
+  --bg-primary: var(--cosmic-black);
+  --bg-secondary: var(--deep-plum);
+  --bg-elevated: var(--royal-purple);
+  --accent-primary: var(--cosmic-orchid);
+  --accent-secondary: var(--soft-lavender);
+  --accent-tertiary: var(--nebula-pink);
+  --accent-highlight: var(--champagne-gold);
+
+  /* Typography Tokens */
+  --font-heading-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-body-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Glassmorphism Tokens */
+  --glass-bg: rgb(21 16 32 / 0.56);
+  --glass-bg-strong: rgb(21 16 32 / 0.78);
+  --glass-bg-hover: rgb(43 23 72 / 0.52);
+  --glass-border: rgb(200 162 255 / 0.16);
+  --glass-border-hover: rgb(200 162 255 / 0.34);
+  --glass-highlight: rgb(248 244 252 / 0.08);
+  --glass-blur: 18px;
+  --glass-shadow: 0 12px 40px rgb(10 6 18 / 0.55), inset 0 1px 0 var(--glass-highlight);
+
+  /* Nebula Gradients */
+  --gradient-nebula:
+    radial-gradient(65% 55% at 15% 18%, rgb(155 93 229 / 0.2) 0%, transparent 65%),
+    radial-gradient(50% 48% at 85% 22%, rgb(241 91 181 / 0.14) 0%, transparent 62%),
+    radial-gradient(60% 50% at 50% 92%, rgb(43 23 72 / 0.65) 0%, transparent 72%),
+    radial-gradient(35% 32% at 72% 72%, rgb(255 214 165 / 0.06) 0%, transparent 70%);
+  --gradient-orchid-pink: linear-gradient(135deg, #C8A2FF 0%, #9B5DE5 45%, #F15BB5 100%);
+  --gradient-cosmic-border: linear-gradient(135deg, rgb(200 162 255 / 0.45), rgb(155 93 229 / 0.22), rgb(241 91 181 / 0.4));
+  --gradient-gold-sheen: linear-gradient(135deg, #F8F4FC 0%, #FFD6A5 55%, #F15BB5 100%);
+
+  /* Soft Glow Tokens */
+  --glow-orchid: 0 0 28px -6px rgb(155 93 229 / 0.55), 0 0 64px -16px rgb(155 93 229 / 0.28);
+  --glow-pink: 0 0 28px -6px rgb(241 91 181 / 0.5), 0 0 64px -16px rgb(241 91 181 / 0.24);
+  --glow-lavender: 0 0 24px -6px rgb(200 162 255 / 0.42);
+  --glow-gold: 0 0 24px -6px rgb(255 214 165 / 0.42);
+  --glow-ambient: 0 0 40px -10px rgb(155 93 229 / 0.38), 0 0 70px -18px rgb(241 91 181 / 0.25);
+}
+
+@layer base {
+  html {
+    background-color: var(--cosmic-black);
+    color: var(--text-primary);
+    font-family: var(--font-body-family);
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--cosmic-black);
+    background-image: var(--gradient-nebula);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    font-family: var(--font-body-family);
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading-family);
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  p {
+    color: var(--text-secondary);
+  }
+
+  ::selection {
+    background-color: rgb(155 93 229 / 0.42);
+    color: var(--text-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--soft-lavender);
+    outline-offset: 2px;
+  }
+
+  /* Subtle Cosmic Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--cosmic-black);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--royal-purple), var(--cosmic-orchid));
+    border-radius: 9999px;
+    border: 2px solid var(--cosmic-black);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--cosmic-orchid), var(--nebula-pink));
+  }
+}
+
+@layer components {
+  /* Elegant Glassmorphism Surfaces */
+  .cosmic-glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    transition:
+      background-color 250ms ease,
+      border-color 250ms ease,
+      box-shadow 250ms ease;
+  }
+
+  .cosmic-glass:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-hover);
+    box-shadow: var(--glass-shadow), 0 0 32px -12px rgb(155 93 229 / 0.42);
+  }
+
+  .cosmic-glass-strong {
+    background: var(--glass-bg-strong);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(24px) saturate(150%);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+  }
+
+  /* Reusable Nebula Backdrop */
+  .cosmic-nebula-bg {
+    background-color: var(--cosmic-black);
+    background-image: var(--gradient-nebula);
+  }
+
+  /* Gradient Typography */
+  .cosmic-text-gradient {
+    background: var(--gradient-orchid-pink);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .cosmic-text-gold {
+    background: var(--gradient-gold-sheen);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Soft Glow Utilities */
+  .cosmic-glow-orchid {
+    box-shadow: var(--glow-orchid);
+  }
+
+  .cosmic-glow-pink {
+    box-shadow: var(--glow-pink);
+  }
+
+  .cosmic-glow-gold {
+    box-shadow: var(--glow-gold);
+  }
+
+  .cosmic-glow-ambient {
+    box-shadow: var(--glow-ambient);
+  }
+
+  /* Subtle Gradient Border Accent */
+  .cosmic-border-glow {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(var(--deep-plum), var(--deep-plum)) padding-box,
+      var(--gradient-cosmic-border) border-box;
+  }
+}
